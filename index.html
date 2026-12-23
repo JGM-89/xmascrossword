@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103b36"><meta name="robots" content="noindex,nofollow,noarchive">
+<title>Nikki’s Christmas Crossword</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ctext y='42' font-size='45' fill='%23bd3042'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcf6e9;color:#173e37;font:16px/1.4 system-ui,sans-serif;--pine:#103b36;--berry:#aa3041;--line:#deceae;--gold:#efbc66;--serif:Georgia,"Times New Roman",serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #ce751c;outline-offset:2px}
+header{background:linear-gradient(#0c302f,#14524a);color:#fff6dd;text-align:center;height:190px;position:relative;overflow:hidden;isolation:isolate}
+header svg{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+h1,h2,p{margin:0;font-weight:400}h1{font:clamp(40px,4.6vw,70px)/1.05 var(--serif);letter-spacing:-.045em;margin:10px 0}i{color:#ffce96}
+.eyebrow{font-size:11px;font-weight:750;letter-spacing:.22em;text-transform:uppercase}
+header .eyebrow{padding-top:32px;color:#f8ca7f}header p{font:italic 19px var(--serif)}header b{color:#ef8c83;font-style:normal}
+main{max-width:1080px;width:94%;margin:0 auto;padding:0 0 16px}
+.strip,.flex,.tools,.nav,.row,.tabs,footer{display:flex;align-items:center}
+.strip{justify-content:space-between;margin:12px 0 15px;gap:16px}
+.progress{display:flex;align-items:center;gap:15px;flex:1;font-weight:700;font-size:14px}
+.track{height:6px;max-width:180px;background:#e7ddc7;border-radius:5px;flex:1;overflow:hidden}
+#bar{height:100%;background:var(--berry);transition:width .45s}
+.tools{gap:6px}.tools button,.plain{padding:8px 13px;border-radius:24px;font-size:14px;font-weight:650;border:1px solid #d6cbb0;background:#fffaf1}
+.tools button:hover,.plain:hover{background:#f1e7ce}
+.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,42px)}
+#board{container-type:inline-size;display:grid;grid-template-columns:repeat(14,1fr);grid-template-rows:repeat(13,1fr);aspect-ratio:14/13;gap:2px;background:var(--pine);border:7px solid var(--pine);border-radius:11px;box-shadow:0 5px 0 #082826,0 12px 22px #53310c17;user-select:none;outline:none;touch-action:manipulation;min-width:0}
+#board:focus-visible{box-shadow:0 0 0 3px #d59743}
+.tile{background:#fffcf3;display:grid;place-items:center;position:relative;border-radius:2px;cursor:pointer;font-size:4.3cqw;font-weight:650;line-height:1;min-width:0;padding-top:0.8cqw}
+.tile small{position:absolute;left:.4cqw;top:.32cqw;font-size:1.85cqw;font-weight:700}.tile.done{background:#d5e9d9}.tile.lit{background:#ffdf9f}.tile.current{background:var(--berry);color:white}.tile.wrong{box-shadow:inset 0 -4px #e45740}
+.blank{display:grid;place-items:center;color:#f3c980;font:3.2cqw var(--serif)}
+.panel{display:flex;min-height:0;flex-direction:column;gap:15px;position:relative}
+.currentclue{background:#fae5dc;border-radius:12px;padding:17px 20px 20px;border:1px solid #ebc7b9}.nav{justify-content:space-between;color:#942437}.nav button{border:1px solid #cc9b94;display:grid;place-items:center;width:35px;height:35px;border-radius:50%;font:26px/1 var(--serif)}
+.nav button:hover{background:white}#clue{font:clamp(19px,1.65vw,25px)/1.27 var(--serif);padding-top:10px;min-height:3.9em;color:#55232a}
+#cluelist{position:relative;flex:1;min-height:0}
+#listbody{overflow:auto;position:absolute;inset:0;scrollbar-width:thin;scrollbar-color:#cbb998 transparent}
+.tabs{gap:28px;border-bottom:1px solid var(--line)}
+.tabs button{font:23px var(--serif);padding:5px 0 9px;border-bottom:3px solid transparent;color:#746e5f}.tabs .on{color:var(--berry);border-color:var(--berry)}
+.row{text-align:left;width:100%;align-items:baseline;gap:14px;padding:12px 10px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+.row strong{min-width:22px;font: bold 18px var(--serif);color:var(--berry)}.row.chosen{background:#efe6d2;border-radius:6px}.row.solved{color:#557564}.solved strong{color:#167357}.row:hover{background:#f4ebd9}
+#keys,#mobilelist{display:none}
+footer{justify-content:space-between;gap:10px;font-size:13px;color:#5f6f60;padding:25px 2px}footer button{text-decoration:underline;text-underline-offset:4px}
+dialog{width:min(410px,92vw);padding:28px 27px;border:1px solid #cfb996;border-radius:18px;background:#fffaee;color:var(--pine);box-shadow:0 20px 120px #0003}dialog::backdrop{background:#09241fc4}
+dialog h2{font:32px/1.1 var(--serif);letter-spacing:-.025em;margin:10px 0 15px}dialog p{white-space:pre-line;line-height:1.58}dialog .eyebrow{color:var(--berry)}
+dialog .flex{margin-top:22px;gap:10px;flex-wrap:wrap}.primary{background:var(--berry);color:white;padding:11px 18px;border-radius:22px;font-size:14px;font-weight:700}
+#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:15px;background:#133b33;color:white;max-width:90%;width:max-content;padding:10px 20px;border-radius:19px;box-shadow:0 4px 20px #0003;pointer-events:none;z-index:3;font-size:14px}#msg:empty{display:none}
+@media(max-width:780px){
+header{height:125px}h1{font-size:clamp(26px,6.6vw,43px);margin:6px 0}header .eyebrow{padding-top:20px;font-size:9px}header p{font-size:14px}
+main{width:96%;max-width:535px}.strip{gap:8px;margin:6px 0 9px}.progress{font-size:12px;gap:6px;padding-left:4px}.tools button{font-size:12px;padding:7px 10px}.tools{gap:4px}
+.layout{display:flex;flex-direction:column;gap:0}.panel{display:contents}
+#board{gap:1.25px;border-width:4px;border-radius:7px;box-shadow:0 3px 0 #082826}.tile small{font-size:max(7px,2cqw);top:.24cqw}.tile{font-size:4.4cqw}
+.currentclue{position:relative;padding:7px 40px 8px;margin:11px 0 7px;min-height:92px;text-align:center;border-radius:9px}
+.nav{justify-content:center}.nav .eyebrow{font-size:10px}.nav button{position:absolute;left:4px;top:calc(50% - 22px);height:44px;width:32px;border:0;font-size:31px}.nav button:last-child{left:auto;right:4px}
+#clue{font:17px/1.14 var(--serif);min-height:0;padding-top:4px;text-wrap:pretty}
+#keys{display:grid;gap:5px;user-select:none;order:2}
+#keys div{display:flex;justify-content:center;gap:4px}#keys button{width:calc((100% - 36px)/10);background:white;border:1px solid #ded3c0;box-shadow:0 2px #c9bfaf;border-radius:6px;font-weight:650;height:clamp(35px,5.1svh,49px);font-size:16px}
+#keys button:active{background:#ffdf9f;transform:translateY(2px)}#keys .wide{width:14%;background:#dbe6d9;font-size:14px}
+#mobilelist{display:block}#cluelist{order:4}#listbody{position:static;overflow:visible}.tabs{order:3;margin-top:23px}.tabs button{font-size:20px}.row{padding:10px 6px;font-size:14px}
+footer{font-size:11px;padding:20px 0}.track{max-width:65px}#msg{bottom:auto;top:12px}
+}
+@media(max-width:780px) and (max-height:760px){header{height:85px}header .eyebrow{padding-top:12px;font-size:8px}header p{display:none}.currentclue{min-height:84px}#clue{font-size:16px}.strip{margin:4px 0 6px}}
+@media(prefers-reduced-motion:no-preference){.repeat{animation:twinkle 5s ease infinite alternate}@keyframes twinkle{0%{opacity:.4}100%{opacity:1}}dialog[open]{animation:rise .32s ease-out}@keyframes rise{from{opacity:0;transform:translateY(10px)}}}
+</style></head><body><header>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 1440 190" preserveAspectRatio="none">
+<defs>
+<g id="fir"><path fill="#072e2b" d="M-3 0h6v-9l23 2-13-24 7 1-12-21 7 1-15-36-15 36 7-1-12 21 7-1-13 24 23-2Z"/><path fill="#c0dcd2" d="M0-86l-13 31 7-6 5 1 4-8 6 5ZM-9-49l-10 17 14-6 8 4 8-3-7-3-12 2ZM-16-24l-9 15 16-7 4 2 12-5-18 1Z"/></g>
+<g id="home"><path fill="currentColor" d="M0 0v-50l25-29 25 29V0z"/><path fill="#893e3b" d="M50 0v-50h47V0zM73-72h9v-20h-9z"/><path fill="#fcf6e9" d="M-6-46l30-37h51l29 37H50L25-74-3-42z"/><path fill="#ffd892" d="M6-35h9v15H6zM33-35h9v15h-9zM57-38h10v15H57zM77-38h10v15H77zM21-55h8v10h-8z"/><rect x="19" y="-26" width="11" height="26" fill="#13443a"/><path fill="none" stroke="#fff6df" stroke-width="4" d="M71-92h13"/></g>
+<g id="village">
+<path fill="#649489" d="M0 99Q140 118 207 139T425 186H0Z"/><path fill="#93b6a8" d="M0 161Q148 110 255 157T490 187H0Z"/>
+<use href="#fir" transform="translate(15 164) scale(1.45)"/><use href="#fir" transform="translate(68 145) scale(.9)"/>
+<use href="#home" color="#b54b41" transform="translate(137 156) scale(.68)"/>
+<use href="#fir" transform="translate(170 154) scale(.64)"/><use href="#fir" transform="translate(250 168) scale(.68)"/>
+<use href="#home" color="#d55745" transform="translate(55 169) scale(.99)"/>
+<use href="#home" color="#d88b51" transform="translate(201 170) scale(.55)"/>
+<use href="#fir" transform="translate(43 178) scale(1.07)"/><use href="#fir" transform="translate(292 174) scale(.48)"/><use href="#fir" transform="translate(311 177) scale(.3)"/>
+<path fill="#fcf6e9" d="M0 159 Q82 185 148 159T391 180L480 190H0Z"/>
+<path fill="#89b4a4" d="M75 177Q174 141 266 168Q179 148 75 177"/>
+</g>
+</defs>
+<use href="#village"/><use href="#village" transform="translate(1440 0) scale(-1 1)"/>
+<path fill="#fcf6e9" d="M0 186 Q340 167 661 179T1440 176V190H0Z"/>
+<g id="sky" fill="#ffedbe"></g></svg>
+<div class="eyebrow">✦ &nbsp; The Christmas Crossword &nbsp; ✦</div>
+<h1>Merry Christmas, <i>Nikki</i></h1>
+<p>Twenty-two little things about us. &nbsp;<b>♥</b></p></header>
+<main>
+<div class="strip"><div class="progress"><span id="count"></span><div class="track"><div id="bar"></div></div></div>
+<div class="tools"><button id="mobilelist">Clues</button><button id="tip">Hint</button><button id="check">Check</button><button id="help" aria-label="How to play">?</button></div></div>
+<div class="layout">
+<div id="board" role="group" tabindex="0" aria-label="Crossword. Use arrow keys to move and space to turn."></div>
+<div class="panel"><div class="currentclue"><div class="nav">
+<button id="prev" aria-label="Previous clue">‹</button><span class="eyebrow" id="direction"></span><button id="next" aria-label="Next clue">›</button></div>
+<div id="clue" aria-live="polite"></div></div>
+<div class="tabs"><button id="across">Across</button><button id="down">Down</button></div><div id="cluelist"><div id="listbody"></div></div>
+</div><div id="keys" aria-label="Letter keyboard"></div>
+</div>
+<footer><button id="reset">Start over</button><span>Made with love &nbsp;♥&nbsp; Christmas 2026</span><button id="save">Save progress</button></footer>
+</main>
+<dialog id="popup" aria-labelledby="heading"><div class="eyebrow">♥ &nbsp; For Nikki</div><h2 id="heading"></h2><p id="bodycopy"></p><div class="flex" id="actions"></div></dialog>
+<div id="msg" role="status"></div><script>
+const data=[["WORDLE",5,0,0,"Our five-letter bedtime ritual. Apparently you’re a bit of a big deal at it.","Six tries, five green squares."],["ROUNDS",5,2,1,"The shape and the name of your dark chocolate M&S biscuits.","Think circles."],["AMSTERDAM",10,0,0,"The city we said we’d save our Christmas pennies for. Canals, bikes and us.","The Dutch capital."],["EVERYMAN",5,8,1,"The cinema you keep asking me to take you back to. Sofas, snacks and hopefully a better film.","Starts with EVERY."],["FLEECE",0,5,1,"You wore this layer I got you every day, then spotted Emma Raducanu advertising it.","A soft, fluffy zip-up."],["SEA",2,4,0,"You said you’d be happy anywhere with me and this. Even if it’s freezing.","It has waves."],["GRIN",9,5,1,"You said I must never change this. Apparently it’s the best bit of that gym photo.","A very wide smile."],["BEADS",5,7,0,"You used to spend summers threading these into necklaces by the sea.","Small, colourful, with holes through the middle."],["JOSHY",3,11,1,"My four-letter name, the way you say it in five.","Add a Y to Josh."],["FLIRT",0,5,0,"My five-letter opener. Also what I’m trying to do with you by making this.","What you do when you fancy someone."],["PERCY",7,7,0,"First name of the little pink pigs you wanted from M&S.","His surname is Pig."],["RAISINS",12,0,0,"You once reckoned you’d eaten a thousand of these in one day. Chocolate-covered, of course.","Dried grapes."],["TREE",0,9,1,"We were both excited about decorating this together. It was only October.","You put a star on top."],["TEA",8,0,1,"Your other essential for a cosy night with chocolate and a film. I’ll put the kettle on.","Milk? Sugar? Kettle on."],["CATS",7,10,1,"Your kind of travel companions. You told me about one riding in a rucksack. Meow.","A group of kittens, all grown up."],["SOUP",10,10,0,"You wanted us to make a pot of this together. Best served with crusty bread.","Bowls and spoons. Tomato, for example."],["UNIQLO",0,1,1,"The six-letter shop behind your favourite cosy layer. Emma Raducanu would know.","It begins with UNI and ends in LO."],["UGGS",7,2,0,"Your four-letter footwear request. Autocorrect went with ‘ughs’ first.","Australian sheepskin slippers."],["MET",2,8,0,"Your three-letter pet name for the Tube line you love. The purple one.","Short for Metropolitan."],["JAM",3,11,0,"The filling we agreed has absolutely no business being in a biscuit.","Strawberry or raspberry, in a jar."],["BLUE",8,12,1,"Of your three bags on rotation, the one that isn’t black or orange.","Think clear skies."],["SMACK",2,13,1,"Your five-letter opener. Either a slap or the sound of a very enthusiastic kiss.","A five-letter word starting with SM."]];
+const $=id=>document.getElementById(id),board=$('board'),popup=$('popup'),cells={},words=[],gridSize=14,up=14,key='christmas-mini-2026-1',dir=['Across','Down'];
+let cursor,active,tab=0,timer,win=false,entries={},wrong=new Set(),stored;
+try{stored=JSON.parse(localStorage.getItem(key));entries=stored?.entries||{}}catch{}
+let seed=7;const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+for(let i=0;i<192;i++){
+ let x=rand()*1440,y=rand()*160;
+ if(x>293&&x<1147&&y>17&&y<150)continue;
+ $('sky').insertAdjacentHTML('beforeend',i%8?'<circle cx="'+x+'" cy="'+y+'" r="'+(.5+rand()*1.55)+'" opacity="'+(.25+rand()*.7)+'"/>':'<path class="repeat" transform="translate('+x+' '+y+')" d="M0-7L1-1L6 0L1 1L0 7L-1 1L-6 0L-1-1Z"/>')
+}
+data.sort((a,b)=>a[1]-b[1]||a[2]-b[2]||a[3]-b[3]);
+let number=0;
+for(const [answer,y,x,d,q,hint] of data){
+ const start=y*14+x,ids=Array.from(answer,(_,i)=>start+i*(d?14:1));
+ const word={answer,d,q,hint,ids,n:cells[start]?.n||++number};
+ words.push(word);
+ ids.forEach((id,i)=>{const cell=cells[id]??={a:answer[i],words:[]};if(!i)cell.n=word.n;cell.words.push(word)})
+}
+words.sort((a,b)=>a.d-b.d||a.n-b.n);
+const ids=Object.keys(cells).map(Number),mobile=()=>matchMedia('(max-width:780px)').matches;
+for(let id=0;id<182;id++){
+ const box=document.createElement('div'),cell=cells[id];
+ if(cell){
+  cell.el=box;box.className='tile';box.innerHTML='<small>'+(cell.n||'')+'</small><span></span>';box.setAttribute('role','button');box.onclick=()=>select(id,id===cursor?turn():cell.words.find(w=>w.d===active.d)||cell.words[0]);
+ }else{box.className='blank';box.setAttribute('aria-hidden','true');if([0,3,16,24,36,54,67,76,88,104,124,139,157,174,179].includes(id))box.textContent=id%3?'✦':'·';if([29,136,177].includes(id)){box.textContent='♥';box.style.color='#ed9b8d'}}
+ board.append(box)
+}
+const solved=w=>w.ids.every(k=>entries[k]===cells[k].a),label=w=>w.n+' '+dir[w.d]+'  ·  '+w.answer.length+' letters';
+const turn=()=>cells[cursor].words.find(w=>w!==active)||active;
+const blank=w=>w.ids.find(i=>!entries[i])??w.ids[0];
+function locationOf(w){return w.ids.find(i=>!entries[i])??w.ids.find(i=>entries[i]!==cells[i].a)??w.ids[0]}
+function toast(s){clearTimeout(timer);$('msg').textContent=s;timer=setTimeout(()=>$('msg').textContent='',2400)}
+function save(){try{localStorage.setItem(key,JSON.stringify({entries,cursor,d:active.d}));return true}catch{return false}}
+function select(id,w){active=w;cursor=id;tab=w.d;paint();save()}
+function choose(w){select(locationOf(w),w);if(mobile())board.scrollIntoView({block:'start'});else board.focus({preventScroll:true})}
+function list(){
+ $('across').className=tab?'':'on';$('down').className=tab?'on':'';
+ const l=$('listbody');l.replaceChildren();
+ words.filter(w=>w.d===tab).forEach(w=>{
+ const b=document.createElement('button');b.className='row'+(active===w?' chosen':'')+(solved(w)?' solved':'');
+ b.innerHTML='<strong>'+w.n+'</strong><span>'+w.q+' ('+w.answer.length+')'+(solved(w)?' ✓':'')+'</span>';b.onclick=()=>choose(w);l.append(b);
+ if(w===active&&!mobile()&&(b.offsetTop<l.scrollTop||b.offsetTop+b.offsetHeight>l.scrollTop+l.clientHeight))l.scrollTop=b.offsetTop-l.clientHeight/3
+ })
+}
+function paint(){
+ ids.forEach(i=>{const c=cells[i],b=c.el;
+ b.className='tile'+(c.words.some(solved)?' done':'')+(active.ids.includes(i)?' lit':'')+(i===cursor?' current':'')+(wrong.has(i)?' wrong':'');
+ b.lastChild.textContent=entries[i]||'';
+ b.setAttribute('aria-label',c.words.map(w=>w.n+' '+dir[w.d]).join(', ')+', '+(entries[i]||'blank'))
+ });
+ const count=words.filter(solved).length;
+ $('count').textContent=count+' / '+words.length+' solved';$('bar').style.width=100*count/words.length+'%';
+ $('direction').textContent=label(active);
+ if($('clue').textContent!==active.q)$('clue').textContent=active.q;
+ $('save').textContent=count===words.length?'Open letter':'Save progress';list()
+}
+function step(by){let w=words[(words.indexOf(active)+by+words.length)%words.length];select(locationOf(w),w)}
+function modal(title,text,actions){
+ $('heading').textContent=title;$('bodycopy').textContent=text;$('actions').replaceChildren();
+ actions.forEach(([s,fn],i)=>{const b=document.createElement('button');b.className=i?'plain':'primary';b.textContent=s;b.onclick=()=>{popup.close();if(fn)fn()};$('actions').append(b)});
+ if(!popup.open)popup.showModal()
+}
+function letter(){modal('Merry Christmas, my love.','I was thinking about all the times you’ve asked me to do the Wordle. Six guesses, five little letters, and really it’s just a few more minutes with you. I love those minutes.\n\nYou once said you’d be happy anywhere with me and the sea. I’d pick you on the sofa, the last chocolate Round between us, arguing over whether that’s even a word. And I’d pick you by the sea too.\n\nI love you, Nikki.\nJoshy x',[['Back to our crossword']])}
+function type(k){
+ let pos=active.ids.indexOf(cursor),id=cursor,w=active;
+ if(k==='Backspace'||k==='Delete'){
+ if(k==='Backspace'&&!entries[cursor]&&pos>0)id=active.ids[pos-1];
+ delete entries[id];wrong.delete(id);win=false
+ }else if(/^[a-zA-Z]$/.test(k)){
+ entries[id]=k.toUpperCase();wrong.delete(id);
+ const nextBlank=w.ids.slice(pos+1).find(i=>!entries[i])??w.ids.find(i=>!entries[i]);
+ if(nextBlank!=null)id=nextBlank;
+ else if(solved(w)){
+ let rest=words.slice(words.indexOf(w)+1).concat(words.slice(0,words.indexOf(w)));
+ let other=rest.find(v=>v.ids.some(i=>!entries[i]))||rest.find(v=>!solved(v));
+ if(other){w=other;id=locationOf(w)}
+ }else{id=w.ids[pos+1]??id;if(ids.every(i=>entries[i]))toast('So close! Tap Check to find the slips.')}
+ }else return;
+ select(id,w);
+ if(words.every(solved)){if(!win){win=true;letter()}}else win=false
+}
+
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('across').onclick=()=>{tab=0;list()};$('down').onclick=()=>{tab=1;list()};
+$('mobilelist').onclick=()=>document.querySelector('.tabs').scrollIntoView({block:'start'});
+$('help').onclick=()=>modal('A little help','Tap a square or a clue to begin. Tap a crossing again to change direction. Use the chevrons to skip to another clue.\n\nCorrect words turn green. Check marks any mistakes in red. Hint offers a nudge or a single letter.\n\nOn a keyboard, use the arrows to move, Space to turn and Enter for the next clue. Finish all 22 to open your letter. ♥',[['Let’s play']]);
+$('tip').onclick=()=>{
+ const w=active;
+ if(solved(w))return toast('You’ve already got this one ♥');
+ const i=entries[cursor]!==cells[cursor].a?cursor:locationOf(w);
+ modal(label(w),w.hint,[['Keep guessing'],['Reveal a letter',()=>{select(i,w);type(cells[i].a)}]])
+};
+$('check').onclick=()=>{
+ wrong=new Set(ids.filter(i=>entries[i]&&entries[i]!==cells[i].a));paint();
+ if(words.every(solved))return letter();
+ toast(wrong.size?(wrong.size===1?'One letter to revisit':wrong.size+' letters to revisit')+' · marked in red':ids.some(i=>entries[i])?'Spot on so far ♥':'Pop in a few letters first.')
+};
+$('save').onclick=()=>win?letter():toast(save()?'Saved on this device ♥':'Keep this tab open. Saving is unavailable.');
+$('reset').onclick=()=>modal('Start again?','This will clear your letters on this device.',[['Keep playing'],['Clear puzzle',()=>{entries={};wrong.clear();win=false;choose(words[0])}]]);
+for(const row of ['QWERTYUIOP','ASDFGHJKL','>ZXCVBNM<']){
+ const r=document.createElement('div');$('keys').append(r);
+ for(const k of row){
+ const b=document.createElement('button');b.textContent=k;
+ if(k==='<'||k==='>'){b.className='wide';b.textContent=k==='<'?'⌫':'Next';b.setAttribute('aria-label',k==='<'?'Backspace':'Next clue')}
+ b.onclick=()=>k==='>'?step(1):type(k==='<'?'Backspace':k);r.append(b)
+ }
+}
+document.addEventListener('keydown',e=>{
+ if(popup.open||e.ctrlKey||e.metaKey||e.altKey)return;
+ let k=e.key;
+ if(e.target.tagName==='BUTTON'&&(k==='Enter'||k===' '))return;
+ if(k===' ')select(cursor,turn());
+ else if(k==='Enter')step(e.shiftKey?-1:1);
+ else if(k.startsWith('Arrow')){
+ let delta={ArrowRight:1,ArrowLeft:-1,ArrowUp:-14,ArrowDown:14}[k],d=+(Math.abs(delta)>1);
+ let dest=cursor+delta;
+ while(dest>=0&&dest<182&&(d||Math.floor(dest/14)===Math.floor(cursor/14))){
+ if(cells[dest]){select(dest,cells[dest].words.find(w=>w.d===d)||cells[dest].words[0]);break}
+ dest+=delta
+ }
+ }else if(/^[a-zA-Z]$/.test(k)||k==='Backspace'||k==='Delete')type(k);else return;
+ e.preventDefault();if(!popup.open)board.focus({preventScroll:true})
+});
+const first=cells[stored?.cursor]?.words.find(z=>z.d===stored?.d)||words[0];
+select(first.ids.includes(stored?.cursor)?stored.cursor:first.ids[0],first);win=words.every(solved);
+</script></body></html>
